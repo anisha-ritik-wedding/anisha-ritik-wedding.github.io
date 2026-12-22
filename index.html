@@ -1300,6 +1300,77 @@ html.lite .inv-a,html.lite .inv-title,html.lite .inv-of,html.lite .inv-n,html.li
 .inv-fam{top:calc(var(--u)*386)}
 .inv-fam2{top:calc(var(--u)*438)}
 .inv-fam small{letter-spacing:.12em}
+/* ===== one smooth movement: the slide out and the move to the front hand over to each other with no pause ===== */
+.pcard{transition:transform 1.17s cubic-bezier(.3,.1,.5,.82),box-shadow 1.17s ease}
+@keyframes cardFront{
+  0%{transform:perspective(1800px) translateY(-41%) scale(.72) rotateX(0deg) rotateZ(-.8deg);box-shadow:0 0 0 1px rgba(150,95,40,.5),0 26px 56px rgba(0,0,0,.55);animation-timing-function:cubic-bezier(.3,.28,.55,.8)}
+  52%{transform:perspective(1800px) translateY(-13%) scale(.9) rotateX(7deg) rotateZ(.5deg);box-shadow:0 0 0 1px rgba(150,95,40,.5),0 44px 96px rgba(0,0,0,.6);animation-timing-function:cubic-bezier(.2,.4,.3,1)}
+  100%{transform:perspective(1800px) translateY(0) scale(1) rotateX(0deg) rotateZ(0deg);box-shadow:0 0 0 0 rgba(0,0,0,0),0 0 0 rgba(0,0,0,0)}
+}
+/* and the same on the way back in */
+@keyframes cardBack{
+  0%{transform:perspective(1800px) translateY(0) scale(1) rotateX(0deg) rotateZ(0deg);box-shadow:0 0 0 0 rgba(0,0,0,0),0 0 0 rgba(0,0,0,0);animation-timing-function:cubic-bezier(.3,0,.3,1)}
+  48%{transform:perspective(1800px) translateY(-13%) scale(.9) rotateX(7deg) rotateZ(.5deg);box-shadow:0 0 0 1px rgba(150,95,40,.5),0 44px 96px rgba(0,0,0,.6);animation-timing-function:cubic-bezier(.3,.2,.6,.9)}
+  100%{transform:perspective(1800px) translateY(-41%) scale(.72) rotateX(0deg) rotateZ(-.8deg);box-shadow:0 0 0 1px rgba(150,95,40,.5),0 26px 56px rgba(0,0,0,.55)}
+}
+.env.card-sink .pcard{animation:cardSink 1.15s cubic-bezier(.3,.2,.3,1) both}
+/* ===== last page: Ganesha on top, then the folded hands, then the text (all moved down a little to make room) ===== */
+.inv-stage>.inv-gan{top:calc(var(--u)*20);height:calc(var(--u)*48)}
+.inv-gan-svg{height:calc(var(--u)*48);width:calc(var(--u)*40);display:block;margin:0 auto;overflow:visible;filter:drop-shadow(0 0 calc(var(--u)*5) rgba(255,214,130,.45))}
+.inv-stage>.inv-hand{top:calc(var(--u)*72);height:calc(var(--u)*88)}
+.inv-hands{width:calc(var(--u)*94);height:calc(var(--u)*88)}
+.inv-a{top:calc(var(--u)*166)}
+.inv-title{top:calc(var(--u)*198)}
+.inv-of{top:calc(var(--u)*272)}
+.inv-n{top:calc(var(--u)*282)}
+.inv-on{top:calc(var(--u)*324)}
+.inv-d{top:calc(var(--u)*336)}
+.inv-v{top:calc(var(--u)*372)}
+.inv-rule{top:calc(var(--u)*398)}
+.inv-fam{top:calc(var(--u)*412)}
+.inv-fam2{top:calc(var(--u)*462)}
+.env.away .pcard{animation:cardFront 1.75s linear -.07s both}
+/* ===== last page without the hands: a larger Ganesha, then the text ===== */
+.inv-stage>.inv-gan{top:calc(var(--u)*62);height:calc(var(--u)*76)}
+.inv-gan-svg{height:calc(var(--u)*76);width:calc(var(--u)*63)}
+.inv-title{top:calc(var(--u)*166)}
+.inv-of{top:calc(var(--u)*240)}
+.inv-n{top:calc(var(--u)*250)}
+.inv-on{top:calc(var(--u)*292)}
+.inv-d{top:calc(var(--u)*304)}
+.inv-v{top:calc(var(--u)*340)}
+.inv-rule{top:calc(var(--u)*372)}
+.inv-fam{top:calc(var(--u)*388)}
+.inv-fam2{top:calc(var(--u)*438)}
+/* ===== closing: the booklet becomes one thick block of pages, and the thick block goes into the envelope ===== */
+@keyframes cardThicken{
+  from{box-shadow:0px 0px 0 0 #F6EFE0, 0px 0px 0 0 #D2C5AB, 0px 0px 0 0 #F6EFE0, 0px 0px 0 0 #D2C5AB, 0px 0px 0 0 #F6EFE0, 0px 0px 0 0 #D2C5AB, 0px 0px 0 0 #F6EFE0, 0px 0px 0 0 #D2C5AB, 0px 0px 0 0 #F6EFE0,0 0 0 0 rgba(0,0,0,0),0 0 0 rgba(0,0,0,0)}
+  to{box-shadow:1px 1px 0 0 #F6EFE0, 2px 2px 0 0 #D2C5AB, 3px 3px 0 0 #F6EFE0, 4px 4px 0 0 #D2C5AB, 5px 5px 0 0 #F6EFE0, 6px 6px 0 0 #D2C5AB, 7px 7px 0 0 #F6EFE0, 8px 8px 0 0 #D2C5AB, 9px 9px 0 0 #F6EFE0,0 0 0 0 rgba(0,0,0,0),0 18px 40px rgba(0,0,0,.4)}
+}
+.env.away.thicken .pcard{animation:cardThicken .5s cubic-bezier(.3,.1,.3,1) both}
+@keyframes cardBack{
+  0%{transform:perspective(1800px) translateY(0) scale(1) rotateX(0deg) rotateZ(0deg);box-shadow:1px 1px 0 0 #F6EFE0, 2px 2px 0 0 #D2C5AB, 3px 3px 0 0 #F6EFE0, 4px 4px 0 0 #D2C5AB, 5px 5px 0 0 #F6EFE0, 6px 6px 0 0 #D2C5AB, 7px 7px 0 0 #F6EFE0, 8px 8px 0 0 #D2C5AB, 9px 9px 0 0 #F6EFE0,0 0 0 0 rgba(0,0,0,0),0 18px 40px rgba(0,0,0,.4);animation-timing-function:cubic-bezier(.3,0,.3,1)}
+  48%{transform:perspective(1800px) translateY(-13%) scale(.9) rotateX(7deg) rotateZ(.5deg);box-shadow:1px 1px 0 0 #F6EFE0, 2px 2px 0 0 #D2C5AB, 3px 3px 0 0 #F6EFE0, 4px 4px 0 0 #D2C5AB, 5px 5px 0 0 #F6EFE0, 6px 6px 0 0 #D2C5AB, 7px 7px 0 0 #F6EFE0, 8px 8px 0 0 #D2C5AB, 9px 9px 0 0 #F6EFE0,0 0 0 1px rgba(150,95,40,.5),0 44px 96px rgba(0,0,0,.6);animation-timing-function:cubic-bezier(.3,.2,.6,.9)}
+  100%{transform:perspective(1800px) translateY(-41%) scale(.72) rotateX(0deg) rotateZ(-.8deg);box-shadow:1px 1px 0 0 #F6EFE0, 2px 2px 0 0 #D2C5AB, 3px 3px 0 0 #F6EFE0, 4px 4px 0 0 #D2C5AB, 5px 5px 0 0 #F6EFE0, 6px 6px 0 0 #D2C5AB, 7px 7px 0 0 #F6EFE0, 8px 8px 0 0 #D2C5AB, 9px 9px 0 0 #F6EFE0,0 0 0 1px rgba(150,95,40,.5),0 26px 56px rgba(0,0,0,.55)}
+}
+@keyframes cardSink{
+  0%{transform:perspective(1800px) translateY(-41%) scale(.72) rotateX(0deg) rotateZ(-.8deg);box-shadow:1px 1px 0 0 #F6EFE0, 2px 2px 0 0 #D2C5AB, 3px 3px 0 0 #F6EFE0, 4px 4px 0 0 #D2C5AB, 5px 5px 0 0 #F6EFE0, 6px 6px 0 0 #D2C5AB, 7px 7px 0 0 #F6EFE0, 8px 8px 0 0 #D2C5AB, 9px 9px 0 0 #F6EFE0,0 0 0 1px rgba(150,95,40,.5),0 26px 56px rgba(0,0,0,.55)}
+  100%{transform:perspective(1800px) translateY(0) scale(.72) rotateX(0deg) rotateZ(0deg);box-shadow:1px 1px 0 0 #F6EFE0, 2px 2px 0 0 #D2C5AB, 3px 3px 0 0 #F6EFE0, 4px 4px 0 0 #D2C5AB, 5px 5px 0 0 #F6EFE0, 6px 6px 0 0 #D2C5AB, 7px 7px 0 0 #F6EFE0, 8px 8px 0 0 #D2C5AB, 9px 9px 0 0 #F6EFE0,0 0 0 1px rgba(150,95,40,.5),0 10px 30px rgba(0,0,0,.45)}
+}
+/* a thicker, clearer stack of page edges */
+@keyframes cardThicken{
+  from{box-shadow:0px 0px 0 0 #FAF4E6, 0px 0px 0 0 #B9A787, 0px 0px 0 0 #FAF4E6, 0px 0px 0 0 #B9A787, 0px 0px 0 0 #FAF4E6, 0px 0px 0 0 #B9A787, 0px 0px 0 0 #FAF4E6, 0px 0px 0 0 #B9A787, 0px 0px 0 0 #FAF4E6, 0px 0px 0 0 #B9A787, 0px 0px 0 0 #FAF4E6, 0px 0px 0 0 #B9A787, 0px 0px 0 0 #8E7A58, 0px 0px 0 0 #8E7A58,0 0 0 0 rgba(0,0,0,0),0 0 0 rgba(0,0,0,0)}
+  to{box-shadow:1.25px 1.25px 0 0 #FAF4E6, 2.50px 2.50px 0 0 #B9A787, 3.75px 3.75px 0 0 #FAF4E6, 5.00px 5.00px 0 0 #B9A787, 6.25px 6.25px 0 0 #FAF4E6, 7.50px 7.50px 0 0 #B9A787, 8.75px 8.75px 0 0 #FAF4E6, 10.00px 10.00px 0 0 #B9A787, 11.25px 11.25px 0 0 #FAF4E6, 12.50px 12.50px 0 0 #B9A787, 13.75px 13.75px 0 0 #FAF4E6, 15.00px 15.00px 0 0 #B9A787, 16.25px 16.25px 0 0 #8E7A58, 17.50px 17.50px 0 0 #8E7A58,0 0 0 0 rgba(0,0,0,0),0 20px 44px rgba(0,0,0,.42)}
+}
+@keyframes cardBack{
+  0%{transform:perspective(1800px) translateY(0) scale(1) rotateX(0deg) rotateZ(0deg);box-shadow:1.25px 1.25px 0 0 #FAF4E6, 2.50px 2.50px 0 0 #B9A787, 3.75px 3.75px 0 0 #FAF4E6, 5.00px 5.00px 0 0 #B9A787, 6.25px 6.25px 0 0 #FAF4E6, 7.50px 7.50px 0 0 #B9A787, 8.75px 8.75px 0 0 #FAF4E6, 10.00px 10.00px 0 0 #B9A787, 11.25px 11.25px 0 0 #FAF4E6, 12.50px 12.50px 0 0 #B9A787, 13.75px 13.75px 0 0 #FAF4E6, 15.00px 15.00px 0 0 #B9A787, 16.25px 16.25px 0 0 #8E7A58, 17.50px 17.50px 0 0 #8E7A58,0 0 0 0 rgba(0,0,0,0),0 20px 44px rgba(0,0,0,.42);animation-timing-function:cubic-bezier(.3,0,.3,1)}
+  48%{transform:perspective(1800px) translateY(-13%) scale(.9) rotateX(7deg) rotateZ(.5deg);box-shadow:1.25px 1.25px 0 0 #FAF4E6, 2.50px 2.50px 0 0 #B9A787, 3.75px 3.75px 0 0 #FAF4E6, 5.00px 5.00px 0 0 #B9A787, 6.25px 6.25px 0 0 #FAF4E6, 7.50px 7.50px 0 0 #B9A787, 8.75px 8.75px 0 0 #FAF4E6, 10.00px 10.00px 0 0 #B9A787, 11.25px 11.25px 0 0 #FAF4E6, 12.50px 12.50px 0 0 #B9A787, 13.75px 13.75px 0 0 #FAF4E6, 15.00px 15.00px 0 0 #B9A787, 16.25px 16.25px 0 0 #8E7A58, 17.50px 17.50px 0 0 #8E7A58,0 0 0 1px rgba(150,95,40,.5),0 44px 96px rgba(0,0,0,.6);animation-timing-function:cubic-bezier(.3,.2,.6,.9)}
+  100%{transform:perspective(1800px) translateY(-41%) scale(.72) rotateX(0deg) rotateZ(-.8deg);box-shadow:1.25px 1.25px 0 0 #FAF4E6, 2.50px 2.50px 0 0 #B9A787, 3.75px 3.75px 0 0 #FAF4E6, 5.00px 5.00px 0 0 #B9A787, 6.25px 6.25px 0 0 #FAF4E6, 7.50px 7.50px 0 0 #B9A787, 8.75px 8.75px 0 0 #FAF4E6, 10.00px 10.00px 0 0 #B9A787, 11.25px 11.25px 0 0 #FAF4E6, 12.50px 12.50px 0 0 #B9A787, 13.75px 13.75px 0 0 #FAF4E6, 15.00px 15.00px 0 0 #B9A787, 16.25px 16.25px 0 0 #8E7A58, 17.50px 17.50px 0 0 #8E7A58,0 0 0 1px rgba(150,95,40,.5),0 26px 56px rgba(0,0,0,.55)}
+}
+@keyframes cardSink{
+  0%{transform:perspective(1800px) translateY(-41%) scale(.72) rotateX(0deg) rotateZ(-.8deg);box-shadow:1.25px 1.25px 0 0 #FAF4E6, 2.50px 2.50px 0 0 #B9A787, 3.75px 3.75px 0 0 #FAF4E6, 5.00px 5.00px 0 0 #B9A787, 6.25px 6.25px 0 0 #FAF4E6, 7.50px 7.50px 0 0 #B9A787, 8.75px 8.75px 0 0 #FAF4E6, 10.00px 10.00px 0 0 #B9A787, 11.25px 11.25px 0 0 #FAF4E6, 12.50px 12.50px 0 0 #B9A787, 13.75px 13.75px 0 0 #FAF4E6, 15.00px 15.00px 0 0 #B9A787, 16.25px 16.25px 0 0 #8E7A58, 17.50px 17.50px 0 0 #8E7A58,0 0 0 1px rgba(150,95,40,.5),0 26px 56px rgba(0,0,0,.55)}
+  100%{transform:perspective(1800px) translateY(0) scale(.72) rotateX(0deg) rotateZ(0deg);box-shadow:1.25px 1.25px 0 0 #FAF4E6, 2.50px 2.50px 0 0 #B9A787, 3.75px 3.75px 0 0 #FAF4E6, 5.00px 5.00px 0 0 #B9A787, 6.25px 6.25px 0 0 #FAF4E6, 7.50px 7.50px 0 0 #B9A787, 8.75px 8.75px 0 0 #FAF4E6, 10.00px 10.00px 0 0 #B9A787, 11.25px 11.25px 0 0 #FAF4E6, 12.50px 12.50px 0 0 #B9A787, 13.75px 13.75px 0 0 #FAF4E6, 15.00px 15.00px 0 0 #B9A787, 16.25px 16.25px 0 0 #8E7A58, 17.50px 17.50px 0 0 #8E7A58,0 0 0 1px rgba(150,95,40,.5),0 10px 30px rgba(0,0,0,.45)}
+}
 </style>
 </head>
 <body>
@@ -1907,9 +1978,9 @@ function openSequence() {
   env.classList.add('glow'); Snd.chime();                                    // 1. the seal is pressed
   later(() => { env.classList.add('flap-open'); Snd.paper(); }, 320);         // 2. the flap, seal still on it, lifts up and over
   later(() => { env.classList.add('card-rise'); Snd.paper(); }, 1250);        // 3. the card slides up and out while the flap is still finishing
-  later(() => env.classList.add('away'), 2650);                              // 4. it is lifted toward you and brought to the front
-  later(() => Book.walk(), 3600);                                            //    the couple start walking toward the temple
-  later(() => Book.ready(), 4500);                                           // 5. the front page is shown; pages can now be turned
+  later(() => env.classList.add('away'), 2380);                              // 4. and, without stopping, it is brought toward you to the front
+  later(() => Book.walk(), 3300);                                            //    the couple start walking toward the temple
+  later(() => Book.ready(), 4250);                                           // 5. the front page is shown; pages can now be turned
 }
 seal.addEventListener('click', e => { e.stopPropagation(); openSequence(); });
 $('#stage').addEventListener('click', () => { if (state === 'closed') openSequence(); });
@@ -1930,7 +2001,7 @@ function replay() {
   clearTimers();
   intro.classList.add('instant');
   intro.classList.remove('leaving', 'hidden', 'opening', 'flash', 'pulled');
-  ['glow', 'flap-open', 'lit', 'card-rise', 'away', 'card-back', 'flap-close', 'seal-press'].forEach(c => env.classList.remove(c));
+  ['glow', 'flap-open', 'lit', 'card-rise', 'away', 'card-back', 'card-sink', 'thicken', 'flap-close', 'seal-press'].forEach(c => env.classList.remove(c));
   cardShown = false; document.body.classList.remove('cardpass'); Book.reset();
   document.documentElement.classList.add('locked');
   document.body.classList.remove('entered');
@@ -1942,11 +2013,12 @@ function backToEnvelope() {
   if (state !== 'book' || Book.busy()) return;
   state = 'closing';
   Book.toStart(() => {
-    // the opening played backwards (and a touch quicker): the card goes back and the envelope comes up again, the card sinks into the pocket, the flap folds down
-    env.classList.remove('away'); env.classList.add('card-back'); Snd.paper();                                           // 1. reverse of "brought to the front"
-    later(() => { env.classList.remove('card-back', 'card-rise'); env.classList.add('card-sink'); Snd.paper(); }, 1460);   // 2. reverse of "slides up out of the pocket"
-    later(() => { env.classList.remove('flap-open'); env.classList.add('flap-close'); Snd.paper(); }, 1860);              // 3. reverse of "the flap lifts up and over"
-    later(() => { env.classList.remove('flap-close', 'glow', 'card-sink', 'seal-press'); intro.classList.remove('opening'); mode = 'dust'; state = 'closed'; Book.walkOff(); maybeBuildEnv(); }, 3500);   // 4. reverse of "the seal is pressed"
+    // the pages are shut: the whole booklet is pressed together into one thick block (the edges of all the pages show), and then the thick booklet goes back into the envelope
+    env.classList.add('thicken'); Snd.paper();                                                                                   // 0. the pages press together
+    later(() => { env.classList.remove('away', 'thicken'); env.classList.add('card-back'); Snd.paper(); }, 520);                   // 1. reverse of "brought to the front"
+    later(() => { env.classList.remove('card-back', 'card-rise'); env.classList.add('card-sink'); Snd.paper(); }, 520 + 1460);     // 2. reverse of "slides up out of the pocket"
+    later(() => { env.classList.remove('flap-open'); env.classList.add('flap-close'); Snd.paper(); }, 520 + 1860);                // 3. reverse of "the flap lifts up and over"
+    later(() => { env.classList.remove('flap-close', 'glow', 'card-sink', 'seal-press', 'thicken'); intro.classList.remove('opening'); mode = 'dust'; state = 'closed'; Book.walkOff(); maybeBuildEnv(); }, 520 + 3500);   // 4. reverse of "the seal is pressed"
   });
   Book.lock();
 }
@@ -2334,8 +2406,19 @@ const Book = (function () {
     return s + '</div>';
   })();
   const invPage = `<div class="pg pg-inv"><div class="inv-bg"></div>${cornersHTML}<div class="inv-stage">${invDeco}
-      <div class="inv-hand st" style="--k:0"><svg class="inv-hands" viewBox="-12 -4 60 46" aria-hidden="true"><defs><linearGradient id="ihHand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE3BC"/><stop offset=".55" stop-color="#F4C795"/><stop offset="1" stop-color="#DDA06A"/></linearGradient></defs><ellipse cx="-7.9" cy="20.9" rx="1.1" ry="2.4" fill="#4C8A22" transform="rotate(-83 -7.8 19.1)"/><circle cx="-7.8" cy="19.1" r="2.5" fill="#F28A1E"/><circle cx="-7.8" cy="19.1" r="1.38" fill="#FFE27A" opacity=".75"/><ellipse cx="-6.7" cy="16.3" rx="1.1" ry="2.4" fill="#4C8A22" transform="rotate(-71 -6.6 14.5)"/><circle cx="-6.6" cy="14.5" r="2.5" fill="#FFB300"/><circle cx="-6.6" cy="14.5" r="1.38" fill="#FFE27A" opacity=".75"/><ellipse cx="-4.4" cy="12.0" rx="1.1" ry="2.4" fill="#4C8A22" transform="rotate(-59 -4.3 10.2)"/><circle cx="-4.3" cy="10.2" r="2.5" fill="#F28A1E"/><circle cx="-4.3" cy="10.2" r="1.38" fill="#FFE27A" opacity=".75"/><ellipse cx="-1.2" cy="8.2" rx="1.1" ry="2.4" fill="#4C8A22" transform="rotate(-47 -1.1 6.4)"/><circle cx="-1.1" cy="6.4" r="2.5" fill="#FF8A3D"/><circle cx="-1.1" cy="6.4" r="1.38" fill="#FFE27A" opacity=".75"/><ellipse cx="2.8" cy="5.1" rx="1.1" ry="2.4" fill="#4C8A22" transform="rotate(-35 2.9 3.3)"/><circle cx="2.9" cy="3.3" r="2.5" fill="#F28A1E"/><circle cx="2.9" cy="3.3" r="1.38" fill="#FFE27A" opacity=".75"/><ellipse cx="7.5" cy="2.7" rx="1.1" ry="2.4" fill="#4C8A22" transform="rotate(-24 7.6 0.9)"/><circle cx="7.6" cy="0.9" r="2.5" fill="#FFB300"/><circle cx="7.6" cy="0.9" r="1.38" fill="#FFE27A" opacity=".75"/><ellipse cx="12.6" cy="1.3" rx="1.1" ry="2.4" fill="#4C8A22" transform="rotate(-12 12.7 -0.5)"/><circle cx="12.7" cy="-0.5" r="2.5" fill="#F28A1E"/><circle cx="12.7" cy="-0.5" r="1.38" fill="#FFE27A" opacity=".75"/><ellipse cx="17.9" cy="0.8" rx="1.1" ry="2.4" fill="#4C8A22" transform="rotate(0 18.0 -1.0)"/><circle cx="18.0" cy="-1.0" r="2.5" fill="#FF8A3D"/><circle cx="18.0" cy="-1.0" r="1.38" fill="#FFE27A" opacity=".75"/><ellipse cx="23.2" cy="1.3" rx="1.1" ry="2.4" fill="#4C8A22" transform="rotate(12 23.3 -0.5)"/><circle cx="23.3" cy="-0.5" r="2.5" fill="#F28A1E"/><circle cx="23.3" cy="-0.5" r="1.38" fill="#FFE27A" opacity=".75"/><ellipse cx="28.3" cy="2.7" rx="1.1" ry="2.4" fill="#4C8A22" transform="rotate(24 28.4 0.9)"/><circle cx="28.4" cy="0.9" r="2.5" fill="#FFB300"/><circle cx="28.4" cy="0.9" r="1.38" fill="#FFE27A" opacity=".75"/><ellipse cx="33.0" cy="5.1" rx="1.1" ry="2.4" fill="#4C8A22" transform="rotate(35 33.1 3.3)"/><circle cx="33.1" cy="3.3" r="2.5" fill="#F28A1E"/><circle cx="33.1" cy="3.3" r="1.38" fill="#FFE27A" opacity=".75"/><ellipse cx="37.0" cy="8.2" rx="1.1" ry="2.4" fill="#4C8A22" transform="rotate(47 37.1 6.4)"/><circle cx="37.1" cy="6.4" r="2.5" fill="#FF8A3D"/><circle cx="37.1" cy="6.4" r="1.38" fill="#FFE27A" opacity=".75"/><ellipse cx="40.2" cy="12.0" rx="1.1" ry="2.4" fill="#4C8A22" transform="rotate(59 40.3 10.2)"/><circle cx="40.3" cy="10.2" r="2.5" fill="#F28A1E"/><circle cx="40.3" cy="10.2" r="1.38" fill="#FFE27A" opacity=".75"/><ellipse cx="42.5" cy="16.3" rx="1.1" ry="2.4" fill="#4C8A22" transform="rotate(71 42.6 14.5)"/><circle cx="42.6" cy="14.5" r="2.5" fill="#FFB300"/><circle cx="42.6" cy="14.5" r="1.38" fill="#FFE27A" opacity=".75"/><ellipse cx="43.7" cy="20.9" rx="1.1" ry="2.4" fill="#4C8A22" transform="rotate(83 43.8 19.1)"/><circle cx="43.8" cy="19.1" r="2.5" fill="#F28A1E"/><circle cx="43.8" cy="19.1" r="1.38" fill="#FFE27A" opacity=".75"/><path fill="#B3122D" d="M30 22c-3 0-6.688 7.094-7 10-.421 3.915 2 4 2 4h11V26s-3.438-4-6-4z"/><ellipse cx="27.574" cy="28.489" fill="#6E0A1B" rx="5.848" ry="1.638" transform="rotate(-60 27.574 28.49)"/><path fill="#E0A872" d="M20.086 0c1.181 0 2.138.957 2.138 2.138 0 .789.668 10.824.668 10.824L17.948 18V2.138C17.948.957 18.905 0 20.086 0z"/><path fill="url(#ihHand)" d="M18.875 4.323c0-1.099.852-1.989 1.903-1.989 1.051 0 1.903.891 1.903 1.989 0 0 .535 5.942 1.192 9.37.878 1.866 1.369 4.682 1.261 6.248.054.398 5.625 5.006 5.625 5.006-.281 1.813-2.259 6.155-4.759 8.159l-3.521-2.924c-2.885-.404-4.458-3.331-4.458-4.264 0-2.984.854-21.595.854-21.595z"/><path fill="#B3122D" d="M6 22c3 0 6.688 7.094 7 10 .421 3.915-2 4-2 4H0V26s3.438-4 6-4z"/><ellipse cx="8.426" cy="28.489" fill="#6E0A1B" rx="1.638" ry="5.848" transform="rotate(-30 8.424 28.489)"/><path fill="#E0A872" d="M16.061.011a2.115 2.115 0 0 0-2.333 2.103c0 .78-.184 10.319-.184 10.319L17.895 18l.062-15.765c0-1.106-.795-2.114-1.896-2.224z"/><path fill="url(#ihHand)" d="M17.125 4.323c0-1.099-.852-1.989-1.903-1.989-1.051 0-1.903.891-1.903 1.989 0 0-.535 5.942-1.192 9.37-.878 1.866-1.369 4.682-1.261 6.248-.054.398-5.625 5.006-5.625 5.006C5.522 26.76 7.5 31.102 10 33.106l3.521-2.924c2.885-.404 4.458-3.331 4.458-4.264 0-2.984-.854-21.595-.854-21.595z"/><path fill="#E0A872" d="M17.958 25.823a.75.75 0 0 1-.75-.75V2.792a.75.75 0 0 1 1.5 0v22.282a.749.749 0 0 1-.75.749z"/><g fill="none" stroke="#7B2A12" stroke-width=".35" stroke-linecap="round" opacity=".85"><path d="M15.2 6 q-.8 3 -.2 6 M16.6 5 q-.6 4 0 8 M14 9 q-.4 2.5 .3 5"/><path d="M20.8 6 q.8 3 .2 6 M19.4 5 q.6 4 0 8 M22 9 q.4 2.5 -.3 5"/><circle cx="15.4" cy="15.5" r=".45" fill="#7B2A12"/><circle cx="20.6" cy="15.5" r=".45" fill="#7B2A12"/><circle cx="14.8" cy="18" r=".35" fill="#7B2A12"/><circle cx="21.2" cy="18" r=".35" fill="#7B2A12"/></g><g fill="none" stroke-linecap="round"><path d="M2 27.6 C6 24.6 9.6 24.8 12.4 28.6" stroke="#FFD566" stroke-width="1.1"/><path d="M1.6 29.6 C5.6 26.6 9.4 26.8 12.2 30.6" stroke="#E8445A" stroke-width="1.1"/><path d="M1.4 31.6 C5.4 28.6 9.2 28.8 12 32.6" stroke="#FFD566" stroke-width="1.1"/><path d="M34 27.6 C30 24.6 26.4 24.8 23.6 28.6" stroke="#FFD566" stroke-width="1.1"/><path d="M34.4 29.6 C30.4 26.6 26.6 26.8 23.8 30.6" stroke="#E8445A" stroke-width="1.1"/><path d="M34.6 31.6 C30.6 28.6 26.8 28.8 24 32.6" stroke="#FFD566" stroke-width="1.1"/></g></svg></div>
-      <p class="inv-a st" style="--k:1">With folded hands, we warmly<br />invite you and your family to the</p>
+      <div class="inv-gan st" style="--k:0"><svg class="inv-gan-svg" viewBox="0 0 60 72" aria-hidden="true"><g fill="none" stroke="#E8C877" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M21,23 C20,13 25,7 30,5 C35,7 40,13 39,23"/><path d="M30,5 V2"/><circle cx="30" cy="1.6" r="1" fill="#E8C877"/>
+  <path d="M24,12 C27,10 33,10 36,12"/><path d="M22,17 C26,15 34,15 38,17"/>
+  <path d="M21,24 C20,31 22,37 27,41"/><path d="M39,24 C40,31 38,37 33,41"/>
+  <path d="M21,26 C9,21 4,33 9,43 C13,50 21,48 25,43"/><path d="M39,26 C51,21 56,33 51,43 C47,50 39,48 35,43"/>
+  <path d="M13,31 C11,36 13,41 17,43"/><path d="M47,31 C49,36 47,41 43,43"/>
+  <circle cx="25.5" cy="29" r=".9" fill="#E8C877"/><circle cx="34.5" cy="29" r=".9" fill="#E8C877"/>
+  <path d="M30,24 V27"/>
+  <path d="M30,31 C29,38 29,45 33,51 C37,57 31,61 27,57"/><path d="M27,35 C23,40 22,46 26,50"/><path d="M33,35 C34,40 33,44 31,48" opacity=".0"/>
+  <path d="M21,46 C14,55 17,66 30,67 C43,66 46,55 39,46"/><path d="M13,50 C8,54 8,60 13,62"/><path d="M47,50 C52,54 52,60 47,62"/>
+  <path d="M18,67 C24,70 36,70 42,67"/><path d="M24,52 C27,56 33,56 36,52"/>
+</g>
+</svg></div>
       <h2 class="inv-title st" style="--k:2">Wedding<br />Celebration</h2>
       <p class="inv-of st" style="--k:3">Of</p>
       <p class="inv-n st" style="--k:4">Anisha &amp; Ritik</p>
@@ -2585,9 +2668,9 @@ const Book = (function () {
     const idxs = []; for (let i = cur - 1; i >= 0; i--) idxs.push(i);
     let done = 0;
     idxs.forEach((i, k) => setTimeout(() => {
-      Snd.paper(); if (i === 0) walkRestart();
-      tween(i, 180, 0, 1000, () => { if (++done === idxs.length) { cur = 0; busy = false; refresh(); if (cb) cb(); } });
-    }, reduce ? 0 : k * 420));
+      if (k === 0) Snd.paper(); if (i === 0) walkRestart();
+      tween(i, 180, 0, 950, () => { if (++done === idxs.length) { cur = 0; busy = false; refresh(); if (cb) cb(); } });
+    }, reduce ? 0 : k * 45));
   }
   book.addEventListener('pointerdown', e => {
     autoPause();
